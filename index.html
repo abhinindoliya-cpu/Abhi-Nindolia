@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Tasks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header__top">
+        <h1 class="header__title">Daily Tasks</h1>
+        <p class="header__date" id="today-date"></p>
+      </div>
+      <p class="header__subtitle">Keep today simple — one list, one focus.</p>
+    </header>
+
+    <main class="main">
+      <form class="add-form" id="add-form" autocomplete="off">
+        <input
+          type="text"
+          id="task-input"
+          class="add-form__input"
+          placeholder="What needs doing today?"
+          maxlength="200"
+          aria-label="New task"
+        >
+        <button type="submit" class="add-form__btn" aria-label="Add task">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="toolbar">
+        <nav class="filters" role="tablist" aria-label="Filter tasks">
+          <button type="button" class="filters__btn filters__btn--active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filters__btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+          <button type="button" class="filters__btn" data-filter="completed" role="tab" aria-selected="false">Done</button>
+        </nav>
+        <span class="toolbar__count" id="task-count">0 tasks left</span>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <p class="empty-state__title">Nothing here yet</p>
+        <p class="empty-state__text">Add a task above to get started.</p>
+      </div>
+
+      <footer class="footer">
+        <button type="button" class="footer__btn" id="clear-completed" hidden>Clear completed</button>
+      </footer>
+    </main>
+  </div>
+
+  <template id="task-template">
+    <li class="task-item">
+      <label class="task-item__check">
+        <input type="checkbox" class="task-item__checkbox">
+        <span class="task-item__mark" aria-hidden="true"></span>
+      </label>
+      <span class="task-item__text"></span>
+      <button type="button" class="task-item__delete" aria-label="Delete task">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
