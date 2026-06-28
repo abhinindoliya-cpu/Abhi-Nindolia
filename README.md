@@ -2,6 +2,8 @@
 
 A simple one-page task manager for your daily to-do list. Tasks are saved in your browser automatically.
 
+Repository: [github.com/abhinindoliya-cpu/Abhi-Nindolia](https://github.com/abhinindoliya-cpu/Abhi-Nindolia)
+
 ## Run locally
 
 Open `index.html` in any browser, or start a local server:
